@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Privacy Monitor</string>
+    <string name="tab_privacy">Privacy</string>
+    <string name="tab_network">Network</string>
+    <string name="tab_ad_tracking">Ad Tracking</string>
+    <string name="no_data">No data available</string>
+    <string name="package_label">Package: %s</string>
+    <string name="api_label">API: %s</string>
+    <string name="time_label">Time: %s</string>
+    <string name="host_label">Host: %s</string>
+    <string name="ip_label">IP: %s:%d</string>
+    <string name="ad_domain_marker">[AD]</string>
+</resources>

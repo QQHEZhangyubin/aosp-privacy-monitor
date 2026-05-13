@@ -23,11 +23,11 @@ $(call inherit-product, device/google/taimen/device.mk)
 $(call inherit-product-if-exists, vendor/google_devices/taimen/proprietary/device-vendor.mk)
 
 PRODUCT_PACKAGES += \
-    Dialer \
     Launcher3QuickStep \
     WallpaperPicker \
     netutils-wrapper-1.0 \
-    vndk_package
+    vndk_package \
+    PrivacyMonitor
 
 PRODUCT_COPY_FILES += \
     device/google/taimen/audio_effects.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_effects.xml \
@@ -40,3 +40,9 @@ PRODUCT_BRAND := Android
 PRODUCT_NAME := aosp_taimen
 PRODUCT_DEVICE := taimen
 PRODUCT_MODEL := AOSP on taimen
+
+# 移除拨号程序，防止其打包进 system.img
+PRODUCT_PACKAGES := $(filter-out Dialer, $(PRODUCT_PACKAGES))   
+PRODUCT_PACKAGES := $(filter-out Contacts, $(PRODUCT_PACKAGES))   
+# 无论哪个 Makefile 加了这两个包，最终都强行移除
+# PRODUCT_PACKAGES_REMOVE := Contacts

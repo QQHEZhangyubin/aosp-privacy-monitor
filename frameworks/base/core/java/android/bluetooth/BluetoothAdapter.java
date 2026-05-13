@@ -45,6 +45,7 @@ import android.os.ResultReceiver;
 import android.os.ServiceManager;
 import android.os.SynchronousResultReceiver;
 import android.os.SystemProperties;
+import android.privacy.PrivacyMonitorLog;
 import android.util.Log;
 import android.util.Pair;
 
@@ -1158,6 +1159,9 @@ public final class BluetoothAdapter {
      */
     @RequiresPermission(Manifest.permission.BLUETOOTH)
     public String getAddress() {
+        try {
+            PrivacyMonitorLog.logAccess("BluetoothAdapter.getAddress");
+        } catch (Exception e) { }
         try {
             return mManagerService.getAddress();
         } catch (RemoteException e) {

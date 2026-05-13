@@ -25,6 +25,7 @@ import android.net.NetworkUtils;
 import android.os.Build;
 import android.os.Parcel;
 import android.os.Parcelable;
+import android.privacy.PrivacyMonitorLog;
 import android.text.TextUtils;
 
 import java.net.Inet4Address;
@@ -467,6 +468,9 @@ public class WifiInfo implements Parcelable {
     }
 
     public String getMacAddress() {
+        try {
+            PrivacyMonitorLog.logAccess("WifiInfo.getMacAddress");
+        } catch (Exception e) { }
         return mMacAddress;
     }
 

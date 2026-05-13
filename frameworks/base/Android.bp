@@ -337,6 +337,7 @@ java_defaults {
         "core/java/android/print/IWriteResultCallback.aidl",
         "core/java/android/printservice/IPrintService.aidl",
         "core/java/android/printservice/IPrintServiceClient.aidl",
+        "core/java/android/privacy/IPrivacyMonitorService.aidl",
         "core/java/android/companion/ICompanionDeviceManager.aidl",
         "core/java/android/companion/ICompanionDeviceDiscoveryService.aidl",
         "core/java/android/companion/ICompanionDeviceDiscoveryServiceCallback.aidl",

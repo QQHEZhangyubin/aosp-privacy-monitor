@@ -1085,6 +1085,12 @@
         android:description="@string/permdesc_readPhoneState"
         android:protectionLevel="dangerous" />
 
+    <!-- Allows an application to read privacy monitor data.
+         <p>Protection level: signature|privileged
+         @hide -->
+    <permission android:name="android.permission.READ_PRIVACY_MONITOR"
+        android:protectionLevel="signature|privileged" />
+
     <!-- Allows read access to the device's phone number(s). This is a subset of the capabilities
          granted by {@link #READ_PHONE_STATE} but is exposed to instant applications.
          <p>Protection level: dangerous-->

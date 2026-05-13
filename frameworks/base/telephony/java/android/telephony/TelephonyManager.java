@@ -49,6 +49,7 @@ import android.os.Binder;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
+import android.privacy.PrivacyMonitorLog;
 import android.os.PersistableBundle;
 import android.os.Process;
 import android.os.RemoteException;
@@ -1613,6 +1614,9 @@ public class TelephonyManager {
     @RequiresPermission(android.Manifest.permission.READ_PRIVILEGED_PHONE_STATE)
     public String getDeviceId() {
         try {
+            PrivacyMonitorLog.logAccess("TelephonyManager.getDeviceId");
+        } catch (Exception e) { }
+        try {
             ITelephony telephony = getITelephony();
             if (telephony == null)
                 return null;
@@ -1678,6 +1682,9 @@ public class TelephonyManager {
     @SuppressAutoDoc // No support for device / profile owner or carrier privileges (b/72967236).
     @RequiresPermission(android.Manifest.permission.READ_PRIVILEGED_PHONE_STATE)
     public String getImei() {
+        try {
+            PrivacyMonitorLog.logAccess("TelephonyManager.getImei");
+        } catch (Exception e) { }
         return getImei(getSlotIndex());
     }
 
@@ -3597,6 +3604,9 @@ public class TelephonyManager {
     @SuppressAutoDoc // No support for device / profile owner or carrier privileges (b/72967236).
     @RequiresPermission(android.Manifest.permission.READ_PRIVILEGED_PHONE_STATE)
     public String getSubscriberId() {
+        try {
+            PrivacyMonitorLog.logAccess("TelephonyManager.getSubscriberId");
+        } catch (Exception e) { }
         return getSubscriberId(getSubId());
     }
 

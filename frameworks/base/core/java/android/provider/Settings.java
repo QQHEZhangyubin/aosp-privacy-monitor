@@ -51,6 +51,7 @@ import android.content.ContentResolver;
 import android.content.ContentValues;
 import android.content.Context;
 import android.content.IContentProvider;
+import android.privacy.PrivacyMonitorLog;
 import android.content.Intent;
 import android.content.pm.ActivityInfo;
 import android.content.pm.PackageManager;
@@ -2686,6 +2687,13 @@ public final class Settings {
                         + " to android.provider.Settings.Global, returning read-only value.");
                 return Global.getStringForUser(resolver, name, userHandle);
             }
+            if ("android_id".equals(name)) {
+                try {
+                    PrivacyMonitorLog.logAccess("Settings.Secure.ANDROID_ID");
+                } catch (Exception e) {
+                    Log.w(TAG, "PrivacyMonitorLog failed for android_id", e);
+                }
+            }
             return sNameValueCache.getStringForUser(resolver, name, userHandle);
         }
 
@@ -5316,6 +5324,13 @@ public final class Settings {
                 }
             }
 
+            if ("android_id".equals(name)) {
+                try {
+                    PrivacyMonitorLog.logAccess("Settings.Secure.ANDROID_ID");
+                } catch (Exception e) {
+                    Log.w(TAG, "PrivacyMonitorLog failed for android_id", e);
+                }
+            }
             return sNameValueCache.getStringForUser(resolver, name, userHandle);
         }
 

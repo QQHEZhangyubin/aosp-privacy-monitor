@@ -26,6 +26,7 @@ import android.annotation.UnsupportedAppUsage;
 import android.app.ActivityThread;
 import android.app.Application;
 import android.content.Context;
+import android.privacy.PrivacyMonitorLog;
 import android.text.TextUtils;
 import android.util.Slog;
 import android.view.View;
@@ -154,6 +155,9 @@ public class Build {
     @SuppressAutoDoc // No support for device / profile owner.
     @RequiresPermission(Manifest.permission.READ_PRIVILEGED_PHONE_STATE)
     public static String getSerial() {
+        try {
+            PrivacyMonitorLog.logAccess("Build.getSerial");
+        } catch (Exception e) { }
         IDeviceIdentifiersPolicyService service = IDeviceIdentifiersPolicyService.Stub
                 .asInterface(ServiceManager.getService(Context.DEVICE_IDENTIFIERS_SERVICE));
         try {

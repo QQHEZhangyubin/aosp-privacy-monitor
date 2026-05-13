@@ -262,6 +262,8 @@ type user_profile_data_file, file_type, data_file_type, core_data_file_type, mls
 type profman_dump_data_file, file_type, data_file_type, core_data_file_type;
 # /data/resource-cache
 type resourcecache_data_file, file_type, data_file_type, core_data_file_type;
+# /data/system/privacy_monitor
+type privacy_monitor_data_file, file_type, data_file_type, core_data_file_type;
 # /data/local - writable by shell
 type shell_data_file, file_type, data_file_type, core_data_file_type, mlstrustedobject;
 # /data/property

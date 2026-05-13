@@ -104,6 +104,8 @@
     password_slot_metadata_file
     permissionmgr_service
     postinstall_apex_mnt_dir
+    privacy_monitor_data_file
+    privacy_monitor_service
     recovery_socket
     role_service
     rollback_service

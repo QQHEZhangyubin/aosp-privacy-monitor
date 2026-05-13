@@ -133,6 +133,8 @@
     perfetto_traces_data_file
     perfprofd_service
     property_info
+    privacy_monitor_data_file
+    privacy_monitor_service
     recovery_socket
     role_service
     runas_app

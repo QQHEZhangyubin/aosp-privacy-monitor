@@ -187,6 +187,7 @@ type wifiaware_service, app_api_service, system_server_service, service_manager_
 type window_service, system_api_service, system_server_service, service_manager_type;
 type inputflinger_service, system_api_service, system_server_service, service_manager_type;
 type wpantund_service, system_api_service, service_manager_type;
+type privacy_monitor_service, system_server_service, service_manager_type;
 
 ###
 ### Neverallow rules

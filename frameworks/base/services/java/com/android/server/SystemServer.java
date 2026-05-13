@@ -129,6 +129,7 @@ import com.android.server.pm.UserManagerService;
 import com.android.server.policy.PermissionPolicyService;
 import com.android.server.policy.PhoneWindowManager;
 import com.android.server.policy.role.LegacyRoleResolutionPolicy;
+import com.android.server.privacy.PrivacyMonitorService;
 import com.android.server.power.PowerManagerService;
 import com.android.server.power.ShutdownThread;
 import com.android.server.power.ThermalManagerService;
@@ -1077,6 +1078,10 @@ public final class SystemServer {
 
             traceBeginAndSlog("IpConnectivityMetrics");
             mSystemServiceManager.startService(IpConnectivityMetrics.class);
+            traceEnd();
+
+            traceBeginAndSlog("StartPrivacyMonitorService");
+            mSystemServiceManager.startService(PrivacyMonitorService.class);
             traceEnd();
 
             traceBeginAndSlog("NetworkWatchlistService");

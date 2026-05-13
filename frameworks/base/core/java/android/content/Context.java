@@ -3207,6 +3207,7 @@ public abstract class Context {
             INPUT_METHOD_SERVICE,
             TEXT_SERVICES_MANAGER_SERVICE,
             TEXT_CLASSIFICATION_SERVICE,
+            PRIVACY_MONITOR_SERVICE,
             APPWIDGET_SERVICE,
             //@hide: VOICE_INTERACTION_MANAGER_SERVICE,
             //@hide: BACKUP_SERVICE,
@@ -4530,6 +4531,15 @@ public abstract class Context {
      * @see android.content.pm.ShortcutManager
      */
     public static final String SHORTCUT_SERVICE = "shortcut";
+
+    /**
+     * Use with {@link #getSystemService(String)} to retrieve a
+     * {@link android.privacy.IPrivacyMonitorService} for accessing privacy monitor data.
+     *
+     * @see #getSystemService(String)
+     * @hide
+     */
+    public static final String PRIVACY_MONITOR_SERVICE = "privacy_monitor";
 
     /**
      * Use with {@link #getSystemService(String)} to retrieve a {@link

@@ -1,0 +1,17 @@
+android_app {
+    name: "PrivacyMonitor",
+    srcs: ["src/**/*.java"],
+    platform_apis: true,
+    certificate: "platform",
+    privileged: true,
+    resource_dirs: ["res"],
+    static_libs: [
+        "androidx.appcompat_appcompat",
+        "androidx.recyclerview_recyclerview",
+        "com.google.android.material_material",
+        "androidx.viewpager_viewpager",
+    ],
+    optimize: {
+        enabled: false,
+    },
+}
